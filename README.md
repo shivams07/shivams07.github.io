@@ -1,7 +1,7 @@
 # shivams07.github.io
 
 Personal portfolio of **Shivam Singh**, Full Stack Developer specialising in AI.
-Live at **https://shivams07.github.io**.
+Live at **https://singhshivam.in**.
 
 ## Develop
 

@@ -1,7 +1,7 @@
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-const ORIGIN = 'https://shivams07.github.io'
+const ORIGIN = 'https://singhshivam.in'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
 const pages = JSON.parse(readFileSync(new URL('../src/content/pages.json', import.meta.url), 'utf8'))
