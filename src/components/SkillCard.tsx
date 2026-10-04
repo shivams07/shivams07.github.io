@@ -1,12 +1,13 @@
 import type { SkillGroup } from '../content/types'
 import { BrandIcon } from './icons'
+import { Tilt, TiltGlare } from './Tilt'
 import styles from './SkillCard.module.css'
 
 export function SkillCard({ group }: { group: SkillGroup }) {
   const tiles = group.items.filter((item) => item.brand)
   const chips = group.items.filter((item) => !item.brand)
   const titleId = `skill-${group.id}`
-  return (
+  const card = (
     <article
       className={styles.card}
       data-featured={Boolean(group.featured)}
@@ -14,6 +15,7 @@ export function SkillCard({ group }: { group: SkillGroup }) {
       data-span={group.span}
       aria-labelledby={titleId}
     >
+      {group.featured && <TiltGlare />}
       <div className={styles.text}>
         <h3 id={titleId} className={styles.title}>
           {group.title}
@@ -41,4 +43,6 @@ export function SkillCard({ group }: { group: SkillGroup }) {
       )}
     </article>
   )
+  // Only the featured card tilts; eleven tilting cards would be noise.
+  return group.featured ? <Tilt>{card}</Tilt> : card
 }

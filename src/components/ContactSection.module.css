@@ -53,8 +53,8 @@
   color: #000;
   font: 400 var(--fs-body) / 1 var(--font-ui);
   transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+    transform var(--dur-m) var(--ease-out),
+    box-shadow var(--dur-m) var(--ease-out);
 }
 
 .cta:hover {

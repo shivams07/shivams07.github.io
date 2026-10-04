@@ -1,0 +1,47 @@
+.tilt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(205, 244, 90, 0.14),
+    rgba(205, 244, 90, 0) 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*
+ * Everything that moves lives behind this query; useTilt attaches its listeners under the same
+ * one, so touch screens and reduced motion get a flat, static card.
+ */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt {
+    perspective: 1200px;
+  }
+
+  /* Eases towards the pointer while it moves, settles back slowly when it leaves. */
+  .tilt > * {
+    transform: rotateX(calc(var(--rx, 0) * 5deg)) rotateY(calc(var(--ry, 0) * 7deg));
+    transform-style: preserve-3d;
+    transition: transform var(--dur-l) var(--ease-out);
+  }
+
+  .tilt[data-tilt='active'] > * {
+    transition-duration: var(--dur-s);
+    will-change: transform;
+  }
+
+  .glare {
+    transition: opacity var(--dur-m) var(--ease-out);
+  }
+
+  [data-tilt='active'] .glare {
+    opacity: 1;
+  }
+}

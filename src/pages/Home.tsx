@@ -18,7 +18,7 @@ export function Home() {
         <About />
         <section className={`container ${styles.works}`} aria-labelledby="works-heading">
           <div className={styles.worksHeader}>
-            <h2 id="works-heading" className={styles.worksHeading}>
+            <h2 id="works-heading" className={`depth-heading ${styles.worksHeading}`}>
               {profile.works.heading}
             </h2>
             <p className={styles.worksCaption}>{profile.works.caption}</p>

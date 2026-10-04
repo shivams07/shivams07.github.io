@@ -15,7 +15,7 @@ export function About() {
           <p className={styles.lead}>{profile.about.lead}</p>
           <div className={styles.side}>
             <p className={styles.detail}>{profile.about.detail}</p>
-            <Link to="/skills" className={styles.link}>
+            <Link to="/skills" className={styles.link} viewTransition>
               See my skills
               <UiIcon name="circle-up-right" size={48} />
             </Link>

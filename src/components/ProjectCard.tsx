@@ -3,6 +3,7 @@ import { FigmaToCodeCover } from './covers/FigmaToCodeCover'
 import { NomiCover } from './covers/NomiCover'
 import { UiIcon } from './icons'
 import { PillLink } from './PillLink'
+import { Tilt, TiltGlare } from './Tilt'
 import styles from './ProjectCard.module.css'
 
 function Cover({ cover, priority }: { cover: ProjectCover; priority?: boolean }) {
@@ -38,21 +39,27 @@ export function ProjectCard({
   const titleId = `${project.id}-title`
   return (
     <article className={styles.card} aria-labelledby={titleId}>
-      <a className={styles.main} href={primary.href} target="_blank" rel="noreferrer">
-        <div className={styles.cover}>
-          <Cover cover={project.cover} priority={priority} />
-          {project.badge && <span className={styles.badge}>{project.badge}</span>}
-        </div>
-        <div className={styles.titleRow}>
-          <span className={styles.arrow}>
-            <UiIcon name="circle-arrow" size={48} />
-          </span>
-          <h3 id={titleId} className={styles.title}>
-            {project.name}
-          </h3>
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </div>
-      </a>
+      <Tilt>
+        <a className={styles.main} href={primary.href} target="_blank" rel="noreferrer">
+          {/* The badge sits beside the clipped cover, not inside it, so it can lift off in 3D. */}
+          <div className={styles.media}>
+            <div className={styles.cover}>
+              <Cover cover={project.cover} priority={priority} />
+              <TiltGlare />
+            </div>
+            {project.badge && <span className={styles.badge}>{project.badge}</span>}
+          </div>
+          <div className={styles.titleRow}>
+            <span className={styles.arrow}>
+              <UiIcon name="circle-arrow" size={48} />
+            </span>
+            <h3 id={titleId} className={styles.title}>
+              {project.name}
+            </h3>
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </div>
+        </a>
+      </Tilt>
       {variant === 'expanded' && (
         <div className={styles.details}>
           <p className={styles.summary}>{project.summary}</p>

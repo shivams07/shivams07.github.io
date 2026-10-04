@@ -16,7 +16,7 @@ export function ProjectGrid({
     <ul className={styles.grid}>
       {projects.map((project, index) => (
         <li key={project.id}>
-          <Reveal>
+          <Reveal index={index}>
             <ProjectCard project={project} variant={variant} priority={priorityFirst && index === 0} />
           </Reveal>
         </li>

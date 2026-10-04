@@ -1,12 +1,50 @@
+/*
+ * Entrance: fade and lift once the block is in view, staggered by --i (set from the index prop).
+ * The stagger stops growing after the fourth item so a card scrolled into view on its own
+ * never waits more than 180ms.
+ */
 .reveal {
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity var(--dur-l) var(--ease-out),
+    transform var(--dur-l) var(--ease-out);
+  transition-delay: calc(min(var(--i, 0), 3) * 60ms);
 }
 
 .reveal[data-visible='false'] {
   opacity: 0;
   transform: translateY(24px);
+}
+
+/*
+ * Scroll depth: where scroll-driven animations exist, the entrance follows the scroll position
+ * instead (rise 24px, scale .98 to 1, fade in over the first half) and the timed fade above is
+ * switched off, so nothing animates twice.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      transition: none;
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

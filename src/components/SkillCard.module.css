@@ -1,4 +1,5 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 30px;
@@ -76,11 +77,32 @@
 /* Brand colour on hover, mouse and trackpad only. */
 @media (hover: hover) and (pointer: fine) {
   .tile svg {
-    transition: color 0.2s ease;
+    transition: color var(--dur-s) var(--ease-out);
   }
 
   .tile:hover svg {
     color: var(--brand-color, currentColor);
+  }
+
+  /* The featured card stays lime on hover. */
+  .card[data-featured='true'] .tile:hover svg {
+    color: var(--color-neon);
+  }
+}
+
+/* 3D tilt on the featured card (see Tilt.module.css): the text and the tiles lift off the surface. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .text,
+  .tiles {
+    transition: transform var(--dur-m) var(--ease-out);
+  }
+
+  [data-tilt='active'] .text {
+    transform: translateZ(16px);
+  }
+
+  [data-tilt='active'] .tiles {
+    transform: translateZ(28px);
   }
 }
 

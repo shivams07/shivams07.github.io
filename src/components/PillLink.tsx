@@ -18,7 +18,7 @@ export function PillLink(props: Internal | External) {
   )
   if ('to' in props) {
     return (
-      <Link to={props.to} className={className}>
+      <Link to={props.to} className={className} viewTransition>
         {content}
       </Link>
     )

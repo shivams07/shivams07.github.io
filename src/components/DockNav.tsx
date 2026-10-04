@@ -18,6 +18,7 @@ export function DockNav() {
           key={page.to}
           to={page.to}
           end={page.end}
+          viewTransition
           aria-label={page.label}
           title={page.label}
           className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}

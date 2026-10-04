@@ -42,4 +42,10 @@
   --radius-skill: clamp(20px, 1.667vw, 32px);
   --radius-pill: 37px;
   --dock-clearance: 112px;
+
+  /* Motion: one curve, three durations. Small UI feedback, larger elements, entrances and settles. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-s: 160ms;
+  --dur-m: 320ms;
+  --dur-l: 640ms;
 }

@@ -9,7 +9,7 @@ export function ContactSection({ tone }: { tone: 'light' | 'dark' }) {
       <div className={`container ${styles.inner}`}>
         <div>
           <p className={styles.kicker}>{contact.kicker}</p>
-          <h2 id="contact-heading" className={styles.heading}>
+          <h2 id="contact-heading" className={`depth-heading ${styles.heading}`}>
             <span className={styles.line}>{contact.lines[0]}</span>{' '}
             <span className={styles.line}>{contact.lines[1]}</span>
           </h2>

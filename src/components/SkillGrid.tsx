@@ -21,24 +21,26 @@ function toBlocks(groups: SkillGroup[]): Block[] {
   return blocks
 }
 
-function GridItem({ group }: { group: SkillGroup }) {
+function GridItem({ group, index }: { group: SkillGroup; index: number }) {
   return (
-    <Reveal className={group.span ? `${styles.item} ${styles[group.span]}` : styles.item}>
+    <Reveal index={index} className={group.span ? `${styles.item} ${styles[group.span]}` : styles.item}>
       <SkillCard group={group} />
     </Reveal>
   )
 }
 
 export function SkillGrid({ groups }: { groups: SkillGroup[] }) {
+  // Reveal stagger follows the order of `groups`, including the cards inside a compact block.
+  const indexOf = (group: SkillGroup) => groups.indexOf(group)
   return (
     <div className={styles.grid}>
       {toBlocks(groups).map((block) =>
         block.kind === 'card' ? (
-          <GridItem key={block.group.id} group={block.group} />
+          <GridItem key={block.group.id} group={block.group} index={indexOf(block.group)} />
         ) : (
           <div key={block.groups[0].id} className={styles.compact}>
             {block.groups.map((group) => (
-              <GridItem key={group.id} group={group} />
+              <GridItem key={group.id} group={group} index={indexOf(group)} />
             ))}
           </div>
         ),

@@ -11,6 +11,8 @@
   background: var(--color-dock);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
   transform: translateX(-50%);
+  /* Its own view-transition group: the dock stays put while the page crossfades behind it. */
+  view-transition-name: dock;
 }
 
 .item {
@@ -22,9 +24,9 @@
   background: var(--color-dock-item);
   color: #fff;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+    background-color var(--dur-s) var(--ease-out),
+    color var(--dur-s) var(--ease-out),
+    transform var(--dur-s) var(--ease-out);
 }
 
 .item:hover {
