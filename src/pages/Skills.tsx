@@ -12,7 +12,7 @@ export function Skills() {
   return (
     <div className={styles.page}>
       <main>
-        <PageHeader variant="skills" title={profile.skillsPage.heading} />
+        <PageHeader variant="skills" title={profile.skillsPage.heading} subtitle={profile.skillsPage.subtitle} />
         <section className={`container ${styles.grid}`} aria-labelledby="skills-grid-heading">
           <h2 id="skills-grid-heading" className="visually-hidden">
             Skills
@@ -21,7 +21,7 @@ export function Skills() {
         </section>
         <ContactSection tone="dark" />
       </main>
-      <Footer tone="light" />
+      <Footer />
     </div>
   )
 }

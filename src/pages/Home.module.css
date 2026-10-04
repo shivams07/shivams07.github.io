@@ -11,13 +11,15 @@
 }
 
 .worksHeading {
-  font: 500 var(--fs-section-heading) / normal var(--font-ui);
+  font: 500 var(--fs-h2) / var(--lh-display) var(--font-display);
+  letter-spacing: var(--tracking-display);
   white-space: nowrap;
 }
 
 .worksCaption {
-  max-width: 428px;
-  font: 300 var(--fs-body-l) / normal var(--font-display);
+  max-width: 40ch;
+  font: 300 18px / 1.45 var(--font-display);
+  color: var(--color-muted);
 }
 
 .explore {

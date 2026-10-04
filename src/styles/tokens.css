@@ -17,16 +17,14 @@
   --font-ui: 'Inter', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --fs-wordmark: min(284px, calc((100vw - 2 * clamp(12px, 1.875vw, 36px)) / 6.5));
-  --tracking-wordmark: 0.02em;
-  --fs-skills-heading: clamp(52px, 7.29vw, 140px);
-  --fs-hero: clamp(44px, 6.25vw, 120px);
-  --fs-section-heading: clamp(44px, 5.208vw, 100px);
-  --fs-footer-tagline: clamp(28px, 5.208vw, 100px);
-  --fs-projects-heading: clamp(34px, 4.167vw, 80px);
-  --fs-contact: clamp(36px, 4.01vw, 77px);
+  /* Display type: DM Sans 500 for every h1/h2 and the footer wordmark. */
+  --lh-display: 1.05;
+  --tracking-display: -0.02em;
+  --fs-wordmark: clamp(64px, 9.6vw, 184px);
+  --fs-h1: clamp(44px, 6.25vw, 120px);
+  --fs-h2: clamp(40px, 4.17vw, 80px);
   --fs-lead: clamp(24px, 2.083vw, 40px);
-  --fs-card-title: clamp(24px, 2.083vw, 40px);
+  --fs-card-title: clamp(22px, 1.67vw, 32px);
   --fs-link: clamp(20px, 1.5625vw, 30px);
   --fs-skill-title: clamp(22px, 1.458vw, 28px);
   --fs-body-l: clamp(17px, 1.146vw, 22px);

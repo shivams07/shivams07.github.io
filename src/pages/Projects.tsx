@@ -12,7 +12,7 @@ export function Projects() {
   return (
     <>
       <main>
-        <PageHeader variant="projects" title={profile.projectsPage.heading} />
+        <PageHeader variant="projects" title={profile.projectsPage.heading} subtitle={profile.projectsPage.subtitle} />
         <section className={`container ${styles.grid}`} aria-labelledby="projects-grid-heading">
           <h2 id="projects-grid-heading" className="visually-hidden">
             Projects
@@ -21,7 +21,7 @@ export function Projects() {
         </section>
         <ContactSection tone="light" />
       </main>
-      <Footer tone="dark" />
+      <Footer />
     </>
   )
 }

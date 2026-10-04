@@ -21,7 +21,8 @@
 
 .heading {
   margin-top: 2px;
-  font: 400 var(--fs-contact) / 1.21 var(--font-ui);
+  font: 500 var(--fs-h2) / var(--lh-display) var(--font-display);
+  letter-spacing: var(--tracking-display);
 }
 
 .line {

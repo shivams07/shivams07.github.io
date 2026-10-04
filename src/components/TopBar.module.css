@@ -22,9 +22,10 @@
 }
 
 .statement {
-  max-width: 600px;
+  max-width: 44ch;
   font-weight: 300;
   text-align: right;
+  text-wrap: balance;
 }
 
 @media (max-width: 767px) {

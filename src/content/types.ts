@@ -73,8 +73,8 @@ export interface Profile {
   }
   about: { lead: string; detail: string }
   works: { heading: string; caption: string }
-  skillsPage: { heading: string }
-  projectsPage: { heading: string }
+  skillsPage: { heading: string; subtitle: string }
+  projectsPage: { heading: string; subtitle: string }
   contact: {
     kicker: string
     lines: [string, string]

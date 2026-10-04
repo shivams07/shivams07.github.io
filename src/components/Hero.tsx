@@ -12,23 +12,6 @@ export function Hero() {
     <section className={styles.hero} aria-labelledby="hero-heading">
       <NeonGlow />
       <TopBar tone="light" />
-      <ul className={styles.social} aria-label="Social links">
-        <li>
-          <a href={contact.github.href} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <UiIcon name="github" size={20} />
-          </a>
-        </li>
-        <li>
-          <a href={contact.linkedin.href} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-            <UiIcon name="linkedin" size={20} />
-          </a>
-        </li>
-        <li>
-          <a href={`mailto:${contact.email}`} aria-label="Email">
-            <UiIcon name="mail" size={20} />
-          </a>
-        </li>
-      </ul>
       <div className={`container ${styles.content}`}>
         <h1 id="hero-heading" className={styles.headline} tabIndex={-1}>
           {hero.headline.map((line, lineIndex) => (

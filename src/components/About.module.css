@@ -1,11 +1,19 @@
 .about {
-  padding-top: var(--space-100);
+  padding-top: var(--space-66);
+}
+
+.kicker {
+  margin-bottom: clamp(16px, 1.25vw, 24px);
+  font: 400 14px / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 .row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: clamp(32px, 7.9vw, 152px);
 }
 
@@ -18,13 +26,13 @@
   flex: 0 1 487px;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 17px;
-  text-align: right;
 }
 
 .detail {
-  font: 300 var(--fs-body-l) / normal var(--font-display);
+  max-width: 52ch;
+  font: 300 var(--fs-body-l) / 1.45 var(--font-display);
   color: var(--color-muted);
 }
 
@@ -54,11 +62,6 @@
   .lead,
   .side {
     flex: none;
-  }
-
-  .side {
-    align-items: flex-start;
-    text-align: left;
   }
 }
 

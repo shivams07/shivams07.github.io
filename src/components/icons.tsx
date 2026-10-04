@@ -39,7 +39,7 @@ export type UiIconName =
   | 'arrow-right'
   | 'arrow-up-right'
   | 'download'
-  | 'arrow-curve'
+  | 'arrow-up'
   | 'circle-arrow'
   | 'circle-up-right'
 
@@ -81,12 +81,7 @@ const UI_PATHS: Record<UiIconName, ReactNode> = {
   'arrow-right': <path d="M5 12h14M13 6l6 6-6 6" />,
   'arrow-up-right': <path d="M7 17 17 7M8 7h9v9" />,
   download: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
-  'arrow-curve': (
-    <>
-      <path d="m14 5 5 5-5 5" />
-      <path d="M19 10H8a3 3 0 0 0-3 3v6" />
-    </>
-  ),
+  'arrow-up': <path d="M12 19V5M5 12l7-7 7 7" />,
   'circle-arrow': (
     <>
       <circle cx="12" cy="12" r="9" />

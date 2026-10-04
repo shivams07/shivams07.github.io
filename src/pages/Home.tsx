@@ -32,7 +32,7 @@ export function Home() {
         </section>
         <ContactSection tone="light" />
       </main>
-      <Footer tone="dark" />
+      <Footer />
     </>
   )
 }

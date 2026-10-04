@@ -20,10 +20,16 @@ export const profile: Profile = {
   },
   works: {
     heading: 'Selected Work',
-    caption: "A FEW THINGS I'VE DESIGNED AND BUILT, FROM AI PRODUCTS TO DEVELOPER TOOLING.",
+    caption: "A few things I've designed and built, from AI products to developer tooling.",
   },
-  skillsPage: { heading: 'Skills & stack' },
-  projectsPage: { heading: "Products, tools and experiments I've designed and built." },
+  skillsPage: {
+    heading: 'Skills & stack',
+    subtitle: 'Languages, frameworks and practices I use to build products, with AI at the core.',
+  },
+  projectsPage: {
+    heading: "Products, tools and experiments I've designed and built.",
+    subtitle: 'Four projects across AI, web, iOS and developer tooling.',
+  },
   contact: {
     kicker: "That's all for now.",
     lines: ['Got a project in mind?', 'Let’s talk'],

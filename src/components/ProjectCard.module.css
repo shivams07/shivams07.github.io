@@ -65,7 +65,7 @@
 }
 
 .title {
-  font: 400 var(--fs-card-title) / normal var(--font-ui);
+  font: 500 var(--fs-card-title) / 1.2 var(--font-display);
 }
 
 .details {
