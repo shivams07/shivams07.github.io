@@ -27,6 +27,7 @@
 
 .line {
   display: block;
+  text-wrap: balance;
 }
 
 .dividerRow {

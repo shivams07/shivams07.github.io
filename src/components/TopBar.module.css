@@ -23,6 +23,7 @@
 
 .statement {
   max-width: 44ch;
+  font-family: var(--font-display);
   font-weight: 300;
   text-align: right;
   text-wrap: balance;

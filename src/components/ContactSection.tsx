@@ -46,7 +46,7 @@ export function ContactSection({ tone }: { tone: 'light' | 'dark' }) {
           <div className={styles.field}>
             <dt>CV</dt>
             <dd>
-              <a href={cv.href} download={cv.fileName}>
+              <a href={cv.href} download={cv.fileName} aria-label={`Download CV (${cv.meta})`}>
                 Download
               </a>{' '}
               <span className={styles.fileMeta}>({cv.meta})</span>

@@ -6,7 +6,8 @@
  * weight's average advance on the site's own copy (size-adjust), with the web font's ascent and
  * descent (overrides divided by size-adjust), wraps lines and sets line boxes almost exactly like
  * the web font, so the swap does not shift the layout (CLS). Measured in Chrome against the
- * @fontsource latin files; weights 300 to 500 all map to Arial Regular.
+ * @fontsource latin files; DM Sans 300 to 500 and Inter 400 and 500 (Inter 300 is not loaded) all
+ * map to Arial Regular.
  */
 @font-face {
   font-family: 'DM Sans Fallback';
@@ -35,16 +36,6 @@
   size-adjust: 105.34%;
   ascent-override: 94.17%;
   descent-override: 29.43%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Inter Fallback';
-  font-weight: 300;
-  src: local('Arial'), local('ArialMT');
-  size-adjust: 104.41%;
-  ascent-override: 92.81%;
-  descent-override: 23.08%;
   line-gap-override: 0%;
 }
 

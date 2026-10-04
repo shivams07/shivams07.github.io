@@ -8,7 +8,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import styles from './Skills.module.css'
 
 export function Skills() {
-  usePageMeta(pages.skills.title, pages.skills.description)
+  usePageMeta(pages.skills)
   return (
     <div className={styles.page} data-tone="dark">
       <main>

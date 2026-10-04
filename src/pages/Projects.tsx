@@ -8,7 +8,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import styles from './Projects.module.css'
 
 export function Projects() {
-  usePageMeta(pages.projects.title, pages.projects.description)
+  usePageMeta(pages.projects)
   return (
     <>
       <main>

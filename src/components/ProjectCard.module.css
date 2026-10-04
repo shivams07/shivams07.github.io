@@ -40,10 +40,6 @@
   transition: transform var(--dur-l) var(--ease-out);
 }
 
-.main:hover .stage {
-  transform: scale(1.03);
-}
-
 .badge {
   position: absolute;
   top: 24px;
@@ -75,8 +71,15 @@
   height: 70.6%;
 }
 
-.main:hover .arrow {
-  transform: rotate(-45deg);
+/* Pointer-driven: a tap on touch would leave the card scaled and the arrow turned (sticky hover). */
+@media (hover: hover) and (pointer: fine) {
+  .main:hover .stage {
+    transform: scale(1.03);
+  }
+
+  .main:hover .arrow {
+    transform: rotate(-45deg);
+  }
 }
 
 .heading {

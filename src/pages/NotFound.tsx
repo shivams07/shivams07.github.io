@@ -7,7 +7,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import styles from './NotFound.module.css'
 
 export function NotFound() {
-  usePageMeta(pages.notFound.title, pages.notFound.description)
+  usePageMeta(pages.notFound)
   const { heading, message, homeLabel } = profile.notFound
   return (
     <div className={styles.page}>

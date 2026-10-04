@@ -10,7 +10,7 @@ import { usePageMeta } from '../hooks/usePageMeta'
 import styles from './Home.module.css'
 
 export function Home() {
-  usePageMeta(pages.home.title, pages.home.description)
+  usePageMeta(pages.home)
   return (
     <>
       <main>

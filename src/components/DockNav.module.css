@@ -29,9 +29,12 @@
   view-transition-name: dock;
 }
 
-/* Scrolling down tucks the dock away; scrolling up (or the top of the page) brings it back. */
+/*
+ * Scrolling down tucks the dock away; scrolling up (or the top of the page) brings it back. The
+ * extra 48px carries it, and its soft shadow, fully below the viewport (it rests 12 to 24px up).
+ */
 .dock[data-hidden='true'] {
-  transform: translateY(140%);
+  transform: translateY(calc(100% + 48px));
 }
 
 /* Keyboard focus inside the dock keeps it on screen. */

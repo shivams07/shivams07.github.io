@@ -44,8 +44,9 @@ function replaceTag(html, pattern, replacement, label) {
 /**
  * Rewrites the head for `page` and fills `#root` with the page pre-rendered at `page.path`.
  * `data-prerendered` tells main.tsx which path the markup belongs to, so it only hydrates there.
+ * A `noindex` page (the 404) gets a robots meta and no canonical link.
  * @param {string} source
- * @param {{ path: string, title: string, description: string }} page
+ * @param {{ path: string, title: string, description: string, themeColor: string, noindex?: boolean }} page
  * @returns {Promise<string>}
  */
 async function renderRoute(source, page) {
@@ -90,13 +91,17 @@ async function renderRoute(source, page) {
     `<meta property="og:url" content="${escapeAttr(url)}" />`,
     'og:url',
   )
-  html = html.replace(/\s*<link rel="canonical"[^>]*>/g, '')
   html = replaceTag(
     html,
-    /<\/head>/,
-    `  <link rel="canonical" href="${escapeAttr(url)}" />\n  </head>`,
-    '</head>',
+    /<meta name="theme-color" content="[^"]*"\s*\/?>/,
+    `<meta name="theme-color" content="${escapeAttr(page.themeColor)}" />`,
+    'theme-color',
   )
+  html = html.replace(/\s*<link rel="canonical"[^>]*>/g, '')
+  const headEnd = page.noindex
+    ? '  <meta name="robots" content="noindex" />\n  </head>'
+    : `  <link rel="canonical" href="${escapeAttr(url)}" />\n  </head>`
+  html = replaceTag(html, /<\/head>/, headEnd, '</head>')
   // Last, so none of the head patterns above can match inside the page markup.
   const markup = await render(page.path)
   return replaceTag(

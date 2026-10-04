@@ -22,7 +22,7 @@ export function BrowserCover({ image, priority }: { image: string; priority?: bo
         className={styles.shot}
         src={`${image}-${small}.jpg`}
         srcSet={WIDTHS.map((width) => `${image}-${width}.jpg ${width}w`).join(', ')}
-        sizes="(min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 768px) 32vw, 65vw"
         width={RATIO.width}
         height={RATIO.height}
         alt=""

@@ -8,11 +8,12 @@
 /*
  * Browser mock. Sized from the cover's own width (cqw, see `.cover` in ProjectCard.module.css) so
  * the mock keeps its proportions from a 340px phone card to an 807px desktop card. The window sits
- * 16% below the frame's top and 12% in from its sides, and runs off the bottom edge.
+ * 16% below the frame's top (never less than 72px, which clears the 24px-inset "Featured" badge and
+ * 16px of air at every card width) and 12% in from its sides, and runs off the bottom edge.
  */
 .browser {
   position: absolute;
-  inset: 16% 12% 0;
+  inset: max(16%, 72px) 12% 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;

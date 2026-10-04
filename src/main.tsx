@@ -4,7 +4,6 @@ import { createBrowserRouter, RouterProvider } from 'react-router'
 import '@fontsource/dm-sans/latin-300.css'
 import '@fontsource/dm-sans/latin-400.css'
 import '@fontsource/dm-sans/latin-500.css'
-import '@fontsource/inter/latin-300.css'
 import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-500.css'
 import '@fontsource/ibm-plex-mono/latin-400.css'
@@ -12,6 +11,22 @@ import './styles/fonts.css'
 import './styles/tokens.css'
 import './styles/global.css'
 import { routes } from './routes'
+
+/**
+ * GitHub Pages also answers `/index.html` and `/skills.html` (the files themselves) and serves
+ * `/skills/` from 404.html, none of which the router knows. Map them to the real routes before
+ * the router reads the location, so they show the right page instead of "Page not found", and
+ * hydrate when the file served is that route's own pre-render.
+ */
+function canonicalPath(pathname: string): string {
+  if (pathname === '/index.html') return '/'
+  const match = /^\/(skills|projects)(?:\.html|\/)$/.exec(pathname)
+  return match ? `/${match[1]}` : pathname
+}
+
+const { pathname, search, hash } = window.location
+const canonical = canonicalPath(pathname)
+if (canonical !== pathname) window.history.replaceState(window.history.state, '', canonical + search + hash)
 
 const router = createBrowserRouter(routes)
 const container = document.getElementById('root')!

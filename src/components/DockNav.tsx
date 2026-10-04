@@ -1,5 +1,5 @@
 import type { FocusEvent } from 'react'
-import { NavLink } from 'react-router'
+import { NavLink, useLocation } from 'react-router'
 import { profile } from '../content/profile'
 import { useHideOnScroll } from '../hooks/useHideOnScroll'
 import { supportsViewTransition } from '../lib/viewTransition'
@@ -14,7 +14,8 @@ const PAGES: Array<{ to: string; label: string; icon: UiIconName; end: boolean }
 
 export function DockNav() {
   const { cv, contact } = profile
-  const { hidden, reveal } = useHideOnScroll()
+  const { key } = useLocation()
+  const { hidden, reveal } = useHideOnScroll(key)
 
   // Keyboard focus brings the dock back (CSS keeps it up while the focus ring is inside).
   const onFocus = (event: FocusEvent<HTMLElement>) => {
