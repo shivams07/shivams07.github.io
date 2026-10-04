@@ -1,4 +1,53 @@
+/* Designed SVG covers (Nomi, figma-to-code) fill the frame; the frame and glow are the card's cover. */
 .svg {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+/*
+ * Browser mock. Sized from the cover's own width (cqw, see `.cover` in ProjectCard.module.css) so
+ * the mock keeps its proportions from a 340px phone card to an 807px desktop card. The window sits
+ * 16% below the frame's top and 12% in from its sides, and runs off the bottom edge.
+ */
+.browser {
+  position: absolute;
+  inset: 16% 12% 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #3c3c3c;
+  border-bottom: 0;
+  border-radius: max(8px, 1.7cqw) max(8px, 1.7cqw) 0 0;
+  background: #161616;
+  box-shadow:
+    0 0 7cqw rgba(205, 244, 90, 0.3),
+    0 2cqw 5cqw rgba(0, 0, 0, 0.55);
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: max(4px, 0.8cqw);
+  height: max(15px, 3.7cqw);
+  padding-inline: max(7px, 1.5cqw);
+  border-bottom: 1px solid #2a2a2a;
+  background: #1c1c1c;
+}
+
+.bar span {
+  width: max(5px, 0.95cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #4a4a4a;
+}
+
+.shot {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: top center;
 }

@@ -1,9 +1,10 @@
 /*
  * Three columns on desktop, two on tablet, one on phones. Row heights follow the tallest card
  * and every card stretches to fill its row, so no column ends ragged. The footprints add up
- * to whole rows: AI engineering (2) + Backend, then three rows of three, then Certifications +
- * Recognition (2), then Education across the full width. Dense packing keeps the grid gap-free
- * if a card is added later.
+ * to whole rows: AI engineering (2) + Backend, then three rows of three, then Certifications
+ * (2) + Recognition, then Education across the full width. On two columns Recognition takes the
+ * wide slot instead (`spanTablet`), so it sits under Practices + Certifications rather than
+ * beside the tall Practices card. Dense packing keeps the grid gap-free if a card is added later.
  */
 .grid {
   display: grid;
@@ -29,6 +30,17 @@
   grid-column: 1 / -1;
 }
 
+/* Cards whose footprint differs once the grid drops to two columns (see `spanTablet`). */
+@media (max-width: 1279px) {
+  .tabletSingle {
+    grid-column: auto;
+  }
+
+  .tabletWide {
+    grid-column: span 2;
+  }
+}
+
 /* Wrapper for the compact groups: transparent to the grid on tablet and desktop. */
 .compact {
   display: contents;
@@ -46,7 +58,8 @@
     gap: 16px;
   }
 
-  .wide {
+  .wide,
+  .tabletWide {
     grid-column: auto;
   }
 

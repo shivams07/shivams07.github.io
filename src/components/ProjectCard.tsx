@@ -1,4 +1,6 @@
+import { Fragment } from 'react'
 import type { Project, ProjectCover } from '../content/types'
+import { BrowserCover } from './covers/BrowserCover'
 import { FigmaToCodeCover } from './covers/FigmaToCodeCover'
 import { NomiCover } from './covers/NomiCover'
 import { UiIcon } from './icons'
@@ -8,22 +10,35 @@ import styles from './ProjectCard.module.css'
 
 function Cover({ cover, priority }: { cover: ProjectCover; priority?: boolean }) {
   switch (cover.kind) {
-    case 'image':
-      return (
-        <img
-          className={styles.coverImg}
-          src={cover.src}
-          alt=""
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
-          decoding="async"
-        />
-      )
+    case 'browser':
+      return <BrowserCover image={cover.image} priority={priority} />
     case 'nomi':
       return <NomiCover />
     case 'figma-to-code':
       return <FigmaToCodeCover />
   }
+}
+
+/**
+ * Mono meta line under the title: the role, then the status when there is one. Each " · " segment
+ * keeps its trailing dot and never splits, so a narrow card wraps between segments and a dot never
+ * starts a line.
+ */
+function ProjectMeta({ project }: { project: Project }) {
+  const parts = [...project.role.split(' · '), ...(project.status ? [project.status] : [])]
+  return (
+    <p className={styles.meta}>
+      {parts.map((part, index) => {
+        const last = index === parts.length - 1
+        return (
+          <Fragment key={part}>
+            <span className={styles.metaPart}>{last ? part : `${part} ·`}</span>
+            {!last && ' '}
+          </Fragment>
+        )
+      })}
+    </p>
+  )
 }
 
 export function ProjectCard({
@@ -44,7 +59,9 @@ export function ProjectCard({
           {/* The badge sits beside the clipped cover, not inside it, so it can lift off in 3D. */}
           <div className={styles.media}>
             <div className={styles.cover}>
-              <Cover cover={project.cover} priority={priority} />
+              <div className={styles.stage}>
+                <Cover cover={project.cover} priority={priority} />
+              </div>
               <TiltGlare />
             </div>
             {project.badge && <span className={styles.badge}>{project.badge}</span>}
@@ -53,9 +70,12 @@ export function ProjectCard({
             <span className={styles.arrow}>
               <UiIcon name="circle-arrow" size={48} />
             </span>
-            <h3 id={titleId} className={styles.title}>
-              {project.name}
-            </h3>
+            <div className={styles.heading}>
+              <h3 id={titleId} className={styles.title}>
+                {project.name}
+              </h3>
+              <ProjectMeta project={project} />
+            </div>
             <span className="visually-hidden"> (opens in a new tab)</span>
           </div>
         </a>
@@ -63,6 +83,11 @@ export function ProjectCard({
       {variant === 'expanded' && (
         <div className={styles.details}>
           <p className={styles.summary}>{project.summary}</p>
+          <ul className={styles.highlights} aria-label={`${project.name} highlights`}>
+            {project.highlights.map((highlight) => (
+              <li key={highlight}>{highlight}</li>
+            ))}
+          </ul>
           <ul className={styles.stack} aria-label={`${project.name} tech stack`}>
             {project.stack.map((tech) => (
               <li key={tech}>{tech}</li>

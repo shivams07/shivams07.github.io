@@ -13,23 +13,34 @@
   position: relative;
 }
 
+/*
+ * One cover system: a dark rounded frame with a soft lime glow, holding a device mock (a browser
+ * for site captures, a phone for Nomi) or designed artwork. The glow is the same on every card.
+ * It is a size container so the browser mock (covers.module.css) scales with the card.
+ */
 .cover {
   position: relative;
+  container-type: inline-size;
   aspect-ratio: 807 / 470;
   border-radius: var(--radius-card);
   overflow: hidden;
-  background: #0b0b0b;
+  background:
+    radial-gradient(
+      ellipse 58% 80% at 50% 62%,
+      rgba(205, 244, 90, 0.42) 0%,
+      rgba(205, 244, 90, 0.12) 45%,
+      rgba(205, 244, 90, 0) 72%
+    ),
+    #0b0b0b;
 }
 
-.coverImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
+.stage {
+  position: absolute;
+  inset: 0;
   transition: transform var(--dur-l) var(--ease-out);
 }
 
-.main:hover .coverImg {
+.main:hover .stage {
   transform: scale(1.03);
 }
 
@@ -68,8 +79,28 @@
   transform: rotate(-45deg);
 }
 
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
 .title {
   font: 500 var(--fs-card-title) / 1.2 var(--font-display);
+}
+
+/* Role and status: mono metadata, the same recipe as the section kickers. */
+.meta {
+  font: 400 14px / 1.4 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--color-muted);
+}
+
+.metaPart {
+  white-space: nowrap;
 }
 
 .details {
@@ -83,6 +114,32 @@
 .summary {
   font: 300 var(--fs-body-l) / 1.45 var(--font-display);
   color: var(--color-muted);
+}
+
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 20px;
+  font: 400 var(--fs-ui) / 1.4 var(--font-display);
+}
+
+.highlights li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
 
 .stack {
@@ -145,12 +202,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .coverImg,
+  .stage,
   .arrow {
     transition: none;
   }
 
-  .main:hover .coverImg,
+  .main:hover .stage,
   .main:hover .arrow {
     transform: none;
   }

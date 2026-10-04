@@ -2,7 +2,7 @@ import { profile } from '../content/profile'
 import styles from './ContactSection.module.css'
 
 export function ContactSection({ tone }: { tone: 'light' | 'dark' }) {
-  const { contact } = profile
+  const { contact, cv } = profile
   const mailto = `mailto:${contact.email}`
   return (
     <section className={styles.contact} data-tone={tone} aria-labelledby="contact-heading">
@@ -28,11 +28,28 @@ export function ContactSection({ tone }: { tone: 'light' | 'dark' }) {
             </dd>
           </div>
           <div className={styles.field}>
+            <dt>GitHub</dt>
+            <dd>
+              <a href={contact.github.href} target="_blank" rel="noreferrer">
+                {contact.github.label}
+              </a>
+            </dd>
+          </div>
+          <div className={styles.field}>
             <dt>LinkedIn</dt>
             <dd>
               <a href={contact.linkedin.href} target="_blank" rel="noreferrer">
                 {contact.linkedin.label}
               </a>
+            </dd>
+          </div>
+          <div className={styles.field}>
+            <dt>CV</dt>
+            <dd>
+              <a href={cv.href} download={cv.fileName}>
+                Download
+              </a>{' '}
+              <span className={styles.fileMeta}>({cv.meta})</span>
             </dd>
           </div>
         </dl>

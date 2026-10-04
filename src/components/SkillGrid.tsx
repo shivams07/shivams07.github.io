@@ -23,7 +23,16 @@ function toBlocks(groups: SkillGroup[]): Block[] {
 
 function GridItem({ group, index }: { group: SkillGroup; index: number }) {
   return (
-    <Reveal index={index} className={group.span ? `${styles.item} ${styles[group.span]}` : styles.item}>
+    <Reveal
+      index={index}
+      className={[
+        styles.item,
+        group.span && styles[group.span],
+        group.spanTablet && styles[group.spanTablet === 'wide' ? 'tabletWide' : 'tabletSingle'],
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <SkillCard group={group} />
     </Reveal>
   )

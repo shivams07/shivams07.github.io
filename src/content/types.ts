@@ -37,6 +37,8 @@ export interface SkillGroup {
   featured?: boolean
   /** Grid footprint on tablet and desktop: `wide` spans two columns, `full` spans the whole row. */
   span?: 'wide' | 'full'
+  /** Footprint on the two-column tablet grid (768 to 1279px) when it should differ from `span`. */
+  spanTablet?: 'single' | 'wide'
   /** Consecutive compact groups merge into one stacked card below 768px. */
   compact?: boolean
   items: SkillItem[]
@@ -47,13 +49,25 @@ export interface ProjectLink {
   href: string
 }
 
-export type ProjectCover = { kind: 'image'; src: string } | { kind: 'nomi' } | { kind: 'figma-to-code' }
+/**
+ * Every cover sits in the same dark frame with a lime glow. `browser` shows a site capture in a
+ * browser mock: `image` is the path without the width suffix (`/covers/x` serves `x-808.jpg` and
+ * `x-1616.jpg`); `nomi` and `figma-to-code` are designed SVG artwork.
+ */
+export type ProjectCover = { kind: 'browser'; image: string } | { kind: 'nomi' } | { kind: 'figma-to-code' }
 
 export interface Project {
   id: string
   name: string
   badge?: string
+  /** Mono meta line under the title: who the project was for and what the owner did, e.g. "Client project · Full stack and AI". */
+  role: string
+  /** Shown after the role when set, e.g. "In beta". */
+  status?: string
+  /** One sentence. */
   summary: string
+  /** Exactly three short points, shown on the expanded card. */
+  highlights: [string, string, string]
   stack: string[]
   links: [ProjectLink, ...ProjectLink[]]
   cover: ProjectCover

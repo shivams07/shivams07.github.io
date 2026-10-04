@@ -51,7 +51,7 @@
   border-radius: 50%;
   background: var(--color-neon);
   color: #000;
-  font: 400 var(--fs-body) / 1 var(--font-ui);
+  font: 400 var(--fs-body) / 1 var(--font-display);
   transition:
     transform var(--dur-m) var(--ease-out),
     box-shadow var(--dur-m) var(--ease-out);
@@ -63,13 +63,9 @@
 }
 
 .fields {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 414px));
   gap: 24px 57px;
-}
-
-.field {
-  width: min(414px, 100%);
 }
 
 .field dt {
@@ -83,8 +79,24 @@
 
 .field dd {
   margin-top: 5px;
-  font: 400 var(--fs-body) / normal var(--font-ui);
+  font: 400 var(--fs-body) / normal var(--font-display);
   overflow-wrap: anywhere;
+}
+
+/* The file type and size beside the CV link: quieter than the link, same family. */
+.fileMeta {
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.contact[data-tone='dark'] .fileMeta {
+  color: var(--color-muted-2);
+}
+
+@media (max-width: 639px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 767px) {
