@@ -134,3 +134,10 @@
     will-change: auto;
   }
 }
+
+/* The glow is a screen decoration; it prints as a blank smear, so leave it off the page. */
+@media print {
+  .glow {
+    display: none;
+  }
+}

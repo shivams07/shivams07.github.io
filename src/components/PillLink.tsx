@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { supportsViewTransition } from '../lib/viewTransition'
 import { UiIcon, type UiIconName } from './icons'
 import styles from './PillLink.module.css'
 
@@ -18,7 +19,7 @@ export function PillLink(props: Internal | External) {
   )
   if ('to' in props) {
     return (
-      <Link to={props.to} className={className} viewTransition>
+      <Link to={props.to} className={className} viewTransition={supportsViewTransition}>
         {content}
       </Link>
     )

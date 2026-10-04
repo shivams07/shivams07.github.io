@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router'
 import { profile } from '../content/profile'
+import { supportsViewTransition } from '../lib/viewTransition'
 import { UiIcon, type UiIconName } from './icons'
 import styles from './DockNav.module.css'
 
@@ -18,7 +19,7 @@ export function DockNav() {
           key={page.to}
           to={page.to}
           end={page.end}
-          viewTransition
+          viewTransition={supportsViewTransition}
           aria-label={page.label}
           title={page.label}
           className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}

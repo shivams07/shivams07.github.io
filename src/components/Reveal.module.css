@@ -26,7 +26,7 @@
       transition: none;
       animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation-range: entry 0% entry 45%;
     }
   }
 }
@@ -44,6 +44,19 @@
   100% {
     opacity: 1;
     transform: none;
+  }
+}
+
+/*
+ * Paper has no scroll position, so the scroll-linked entrance would print blank blocks below the
+ * fold. Print everything settled: no animation, fully opaque, in place.
+ */
+@media print {
+  .reveal[data-visible] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 

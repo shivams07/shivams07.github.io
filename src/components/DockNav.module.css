@@ -15,6 +15,13 @@
   view-transition-name: dock;
 }
 
+/* The dock is screen navigation, not page content. */
+@media print {
+  .dock {
+    display: none;
+  }
+}
+
 .item {
   display: grid;
   place-items: center;

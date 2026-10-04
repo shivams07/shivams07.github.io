@@ -79,7 +79,7 @@ h1[tabindex='-1']:focus {
 
 /*
  * Section headings stand up as they scroll in: a slight backwards lean, 24px low and a touch
- * small at the bottom of the viewport, flat and in place once the heading is 30 percent through.
+ * small at the bottom of the viewport, flat and in place once 45 percent of the heading has entered.
  * Browsers without scroll-driven animations show the heading as is.
  */
 @supports (animation-timeline: view()) {
@@ -88,7 +88,7 @@ h1[tabindex='-1']:focus {
       transform-origin: 50% 100%;
       animation: depth-heading linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation-range: entry 0% entry 45%;
     }
   }
 }
@@ -106,6 +106,16 @@ h1[tabindex='-1']:focus {
   100% {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Print: no scroll position on paper, so headings print settled rather than half faded in. */
+@media print {
+  .depth-heading {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
 
