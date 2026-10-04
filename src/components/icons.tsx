@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import {
   siCrewai,
   siDocker,
@@ -141,7 +141,7 @@ const BRANDS: Record<BrandKey, SimpleIcon> = {
   intellijidea: siIntellijidea,
 }
 
-/** Brand hex → fill colour; near-black brands become white so they read on the #141414 tiles. */
+/** Brand hex → hover colour; near-black brands become white so they read on the #141414 tiles. */
 export function brandColor(hex: string): string {
   const value = parseInt(hex, 16)
   const r = (value >> 16) & 255
@@ -151,11 +151,22 @@ export function brandColor(hex: string): string {
   return luminance < 0.3 ? '#FFFFFF' : `#${hex.toUpperCase()}`
 }
 
+/**
+ * Monochrome by default: the path fills with `currentColor`, so the tile decides the colour.
+ * The brand colour is exposed as `--brand-color` for the tile's hover state.
+ */
 export function BrandIcon({ brand, size = 50 }: { brand: BrandKey; size?: number }) {
   const icon = BRANDS[brand]
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d={icon.path} fill={brandColor(icon.hex)} />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+      style={{ '--brand-color': brandColor(icon.hex) } as CSSProperties}
+    >
+      <path d={icon.path} fill="currentColor" />
     </svg>
   )
 }

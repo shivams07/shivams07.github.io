@@ -23,19 +23,22 @@ export type BrandKey =
   | 'docker'
   | 'intellijidea'
 
-/** An item with `brand` or `monogram` renders as an icon tile; otherwise it renders as a chip. */
+/** An item with `brand` renders as an icon tile; otherwise it renders as a chip. */
 export interface SkillItem {
   label: string
   brand?: BrandKey
-  monogram?: string
 }
 
 export interface SkillGroup {
   id: string
   title: string
   description: string
-  column: 1 | 2 | 3
+  /** Neon ring and lime icons: marks the specialism. */
   featured?: boolean
+  /** Grid footprint on tablet and desktop: `wide` spans two columns, `full` spans the whole row. */
+  span?: 'wide' | 'full'
+  /** Consecutive compact groups merge into one stacked card below 768px. */
+  compact?: boolean
   items: SkillItem[]
 }
 

@@ -14,6 +14,32 @@
     0 0 40px rgba(205, 244, 90, 0.18);
 }
 
+/* Title and description lead; the tiles and chips below are the evidence. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.title {
+  font: 500 var(--fs-skill-title) / normal var(--font-display);
+}
+
+.description {
+  font: 300 var(--fs-ui) / normal var(--font-display);
+  color: var(--color-muted-dark);
+}
+
+/* A full-width card with no tiles or chips reads as a strip: title left, description right. */
+@media (min-width: 1024px) {
+  .card[data-span='full'] .text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+    gap: 10px clamp(24px, 2.083vw, 40px);
+  }
+}
+
 .tiles,
 .chips {
   display: flex;
@@ -27,6 +53,7 @@
   gap: clamp(12px, 1.5625vw, 30px);
 }
 
+/* Monochrome: the icon paints in currentColor, white on the dark tile (neon on the featured card). */
 .tile {
   display: grid;
   place-items: center;
@@ -34,6 +61,11 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-tile-dark);
+  color: #fff;
+}
+
+.card[data-featured='true'] .tile {
+  color: var(--color-neon);
 }
 
 .tile svg {
@@ -41,9 +73,15 @@
   height: 50%;
 }
 
-.monogram {
-  font: 500 clamp(18px, 1.458vw, 28px) / 1 var(--font-ui);
-  letter-spacing: 0.02em;
+/* Brand colour on hover, mouse and trackpad only. */
+@media (hover: hover) and (pointer: fine) {
+  .tile svg {
+    transition: color 0.2s ease;
+  }
+
+  .tile:hover svg {
+    color: var(--brand-color, currentColor);
+  }
 }
 
 .chips {
@@ -61,26 +99,43 @@
   white-space: nowrap;
 }
 
-.text {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.title {
-  font: 500 var(--fs-skill-title) / normal var(--font-display);
-}
-
-.description {
-  font: 300 var(--fs-ui) / normal var(--font-display);
-  color: var(--color-muted-dark);
-}
-
 @media (max-width: 767px) {
+  .card {
+    gap: 18px;
+    padding: 22px 20px;
+  }
+
+  /* 50px tiles with 6px gaps fit five to a row inside a 375px phone card. */
+  .tiles {
+    gap: 6px;
+  }
+
+  .tile {
+    width: 50px;
+  }
+
+  .chips {
+    gap: 8px;
+  }
+
   .chip {
     height: auto;
-    min-height: 40px;
-    padding: 8px 16px;
+    min-height: 36px;
+    padding: 6px 14px;
     white-space: normal;
+  }
+
+  /* Inside the merged mobile card: no surface of its own, a tighter rhythm. */
+  .card[data-compact='true'] {
+    gap: 12px;
+    padding: 18px 0;
+    border-radius: 0;
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile svg {
+    transition: none;
   }
 }

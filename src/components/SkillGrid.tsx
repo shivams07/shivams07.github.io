@@ -3,22 +3,46 @@ import { Reveal } from './Reveal'
 import { SkillCard } from './SkillCard'
 import styles from './SkillGrid.module.css'
 
-const COLUMNS = [1, 2, 3] as const
+type Block = { kind: 'card'; group: SkillGroup } | { kind: 'compact'; groups: SkillGroup[] }
+
+/** Consecutive compact groups share one wrapper so they can merge into a single card on phones. */
+function toBlocks(groups: SkillGroup[]): Block[] {
+  const blocks: Block[] = []
+  for (const group of groups) {
+    const last = blocks[blocks.length - 1]
+    if (!group.compact) {
+      blocks.push({ kind: 'card', group })
+    } else if (last?.kind === 'compact') {
+      last.groups.push(group)
+    } else {
+      blocks.push({ kind: 'compact', groups: [group] })
+    }
+  }
+  return blocks
+}
+
+function GridItem({ group }: { group: SkillGroup }) {
+  return (
+    <Reveal className={group.span ? `${styles.item} ${styles[group.span]}` : styles.item}>
+      <SkillCard group={group} />
+    </Reveal>
+  )
+}
 
 export function SkillGrid({ groups }: { groups: SkillGroup[] }) {
   return (
     <div className={styles.grid}>
-      {COLUMNS.map((column) => (
-        <div key={column} className={styles.column} data-column={column}>
-          {groups
-            .filter((group) => group.column === column)
-            .map((group) => (
-              <Reveal key={group.id}>
-                <SkillCard group={group} />
-              </Reveal>
+      {toBlocks(groups).map((block) =>
+        block.kind === 'card' ? (
+          <GridItem key={block.group.id} group={block.group} />
+        ) : (
+          <div key={block.groups[0].id} className={styles.compact}>
+            {block.groups.map((group) => (
+              <GridItem key={group.id} group={group} />
             ))}
-        </div>
-      ))}
+          </div>
+        ),
+      )}
     </div>
   )
 }

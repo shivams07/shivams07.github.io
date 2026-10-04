@@ -1,31 +1,65 @@
+/*
+ * Three columns on desktop, two on tablet, one on phones. Row heights follow the tallest card
+ * and every card stretches to fill its row, so no column ends ragged. The footprints add up
+ * to whole rows: AI engineering (2) + Backend, then three rows of three, then Certifications +
+ * Recognition (2), then Education across the full width. Dense packing keeps the grid gap-free
+ * if a card is added later.
+ */
 .grid {
   display: grid;
-  grid-template-columns: 586fr 442fr 586fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: dense;
   gap: 20px;
-  align-items: start;
 }
 
-.column {
+.item {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
+}
+
+.item > * {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.wide {
+  grid-column: span 2;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+/* Wrapper for the compact groups: transparent to the grid on tablet and desktop. */
+.compact {
+  display: contents;
 }
 
 @media (max-width: 1279px) {
   .grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .column[data-column='3'] {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 767px) {
-  .grid,
-  .column[data-column='3'] {
-    grid-template-columns: 1fr;
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .wide {
+    grid-column: auto;
+  }
+
+  /* Practices, Certifications, Recognition and Education read as one stacked card. */
+  .compact {
+    display: flex;
+    flex-direction: column;
+    padding-inline: 20px;
+    border-radius: var(--radius-skill);
+    background: var(--color-surface-dark);
+  }
+
+  .compact > * + * {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 }

@@ -3,22 +3,28 @@ import { BrandIcon } from './icons'
 import styles from './SkillCard.module.css'
 
 export function SkillCard({ group }: { group: SkillGroup }) {
-  const tiles = group.items.filter((item) => item.brand || item.monogram)
-  const chips = group.items.filter((item) => !item.brand && !item.monogram)
+  const tiles = group.items.filter((item) => item.brand)
+  const chips = group.items.filter((item) => !item.brand)
   const titleId = `skill-${group.id}`
   return (
-    <article className={styles.card} data-featured={Boolean(group.featured)} aria-labelledby={titleId}>
+    <article
+      className={styles.card}
+      data-featured={Boolean(group.featured)}
+      data-compact={Boolean(group.compact)}
+      data-span={group.span}
+      aria-labelledby={titleId}
+    >
+      <div className={styles.text}>
+        <h3 id={titleId} className={styles.title}>
+          {group.title}
+        </h3>
+        <p className={styles.description}>{group.description}</p>
+      </div>
       {tiles.length > 0 && (
         <ul className={styles.tiles} aria-label={`${group.title} technologies`}>
           {tiles.map((item) => (
             <li key={item.label} className={styles.tile} title={item.label}>
-              {item.brand ? (
-                <BrandIcon brand={item.brand} />
-              ) : (
-                <span className={styles.monogram} aria-hidden="true">
-                  {item.monogram}
-                </span>
-              )}
+              {item.brand && <BrandIcon brand={item.brand} />}
               <span className="visually-hidden">{item.label}</span>
             </li>
           ))}
@@ -33,12 +39,6 @@ export function SkillCard({ group }: { group: SkillGroup }) {
           ))}
         </ul>
       )}
-      <div className={styles.text}>
-        <h3 id={titleId} className={styles.title}>
-          {group.title}
-        </h3>
-        <p className={styles.description}>{group.description}</p>
-      </div>
     </article>
   )
 }
