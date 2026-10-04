@@ -96,8 +96,8 @@
 
 .stack li {
   padding: 6px 14px;
-  border: 1px solid #d4d4d4;
   border-radius: 999px;
+  background: #f3f3f3;
   font: 400 15px / 1.2 var(--font-ui);
 }
 

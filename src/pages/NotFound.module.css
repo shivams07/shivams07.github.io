@@ -1,0 +1,14 @@
+/* Short page: the footer rides the bottom of the viewport instead of floating mid-screen. */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.main {
+  flex: 1;
+}
+
+.actions {
+  padding-block: clamp(8px, 1vw, 16px) var(--space-100);
+}

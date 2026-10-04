@@ -10,7 +10,7 @@ import styles from './Skills.module.css'
 export function Skills() {
   usePageMeta(pages.skills.title, pages.skills.description)
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-tone="dark">
       <main>
         <PageHeader variant="skills" title={profile.skillsPage.heading} subtitle={profile.skillsPage.subtitle} />
         <section className={`container ${styles.grid}`} aria-labelledby="skills-grid-heading">

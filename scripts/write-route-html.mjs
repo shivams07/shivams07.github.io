@@ -1,4 +1,4 @@
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const ORIGIN = 'https://singhshivam.in'
@@ -69,6 +69,18 @@ function renderRoute(source, page) {
   )
   html = replaceTag(
     html,
+    /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:title" content="${title}" />`,
+    'twitter:title',
+  )
+  html = replaceTag(
+    html,
+    /<meta name="twitter:description" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:description" content="${description}" />`,
+    'twitter:description',
+  )
+  html = replaceTag(
+    html,
     /<meta property="og:url" content="[^"]*"\s*\/?>/,
     `<meta property="og:url" content="${escapeAttr(url)}" />`,
     'og:url',
@@ -88,7 +100,8 @@ function main() {
   writeFileSync(`${dist}index.html`, home)
   writeFileSync(`${dist}skills.html`, renderRoute(source, pages.skills))
   writeFileSync(`${dist}projects.html`, renderRoute(source, pages.projects))
-  copyFileSync(`${dist}index.html`, `${dist}404.html`)
+  // GitHub Pages serves 404.html for unknown paths; it carries its own title and description.
+  writeFileSync(`${dist}404.html`, renderRoute(source, pages.notFound))
   console.log('Wrote route HTML: index.html, skills.html, projects.html, 404.html')
 }
 

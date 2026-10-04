@@ -78,6 +78,7 @@ export interface Profile {
   works: { heading: string; caption: string }
   skillsPage: { heading: string; subtitle: string }
   projectsPage: { heading: string; subtitle: string }
+  notFound: { heading: string; message: string; homeLabel: string }
   contact: {
     kicker: string
     lines: [string, string]

@@ -53,6 +53,19 @@ button {
   box-shadow: 0 0 0 6px #fff;
 }
 
+/*
+ * Dark surfaces (dark contact block, footer, dock, Skills page): a white ring that stays visible
+ * on black, kept off the surface by a black gap, so it reads as a double ring on any fill inside.
+ */
+[data-tone='dark']:focus-visible,
+[data-tone='dark'] :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 4px #000,
+    0 0 0 6px #fff;
+}
+
 h1[tabindex='-1']:focus {
   outline: none;
   box-shadow: none;

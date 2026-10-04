@@ -41,6 +41,10 @@
 }
 
 .links a {
+  /* 44px tall hit area (24px line + 10px each side); the negative margin keeps the layout as it was. */
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;
@@ -65,6 +69,8 @@
 }
 
 .wordmark {
+  /* Pulls the S's left side bearing back so the ink sits on the content grid edge. */
+  margin-left: -0.045em;
   font: 500 var(--fs-wordmark) / 0.9 var(--font-display);
   letter-spacing: -0.03em;
   white-space: nowrap;

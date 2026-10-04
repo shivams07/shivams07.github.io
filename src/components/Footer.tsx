@@ -11,7 +11,7 @@ function backToTop() {
 export function Footer() {
   const { contact, cv, footerTagline, name } = profile
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-tone="dark">
       <div className="container">
         <div className={styles.inner}>
           <div className={styles.meta}>

@@ -4,11 +4,12 @@
   --color-surface-dark: #1e1e1e;
   --color-tile-dark: #141414;
   --color-dock: #171717;
-  --color-dock-item: #262626;
+  --color-dock-glass: rgba(23, 23, 23, 0.94);
+  --color-dock-item: #2e2e2e;
   --color-muted: #616161;
   --color-muted-2: #7e7e7e;
   --color-muted-dark: #aaaaaa;
-  --color-outline: #aeaeae;
+  --color-outline: #8a8a8a;
   --color-neon: #cdf45a;
   --color-neon-2: #9bea3a;
   --color-neon-3: #e8ff8a;

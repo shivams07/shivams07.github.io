@@ -30,6 +30,11 @@ export const profile: Profile = {
     heading: "Products, tools and experiments I've designed and built.",
     subtitle: 'Four projects across AI, web, iOS and developer tooling.',
   },
+  notFound: {
+    heading: 'Page not found',
+    message: "The page you're looking for doesn't exist.",
+    homeLabel: 'Back to home',
+  },
   contact: {
     kicker: "That's all for now.",
     lines: ['Got a project in mind?', 'Let’s talk'],

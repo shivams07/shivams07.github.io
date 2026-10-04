@@ -1,18 +1,42 @@
+/*
+ * Two groups: pages (Home, Skills, Projects) and actions (CV, GitHub, LinkedIn, Email), split by a
+ * 1px rule with 8px of extra room. From 768px the pages are icon + text pills; actions stay icon-only.
+ */
 .dock {
+  --dock-item: 40px;
+  --dock-gap: 4px;
   position: fixed;
-  bottom: 24px;
+  bottom: 12px;
   left: 50%;
   z-index: 50;
+  /* A fixed box at left: 50% would otherwise shrink-wrap to half the viewport. */
+  width: max-content;
+  max-width: calc(100vw - 16px);
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 10px 20px;
+  gap: var(--dock-gap);
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 18px;
-  background: var(--color-dock);
+  background: var(--color-dock-glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-  transform: translateX(-50%);
+  /* translate centres it so transform stays free for the hide-on-scroll slide. */
+  translate: -50% 0;
+  transition: transform var(--dur-m) var(--ease-out);
   /* Its own view-transition group: the dock stays put while the page crossfades behind it. */
   view-transition-name: dock;
+}
+
+/* Scrolling down tucks the dock away; scrolling up (or the top of the page) brings it back. */
+.dock[data-hidden='true'] {
+  transform: translateY(140%);
+}
+
+/* Keyboard focus inside the dock keeps it on screen. */
+.dock[data-hidden='true']:has(:focus-visible) {
+  transform: none;
 }
 
 /* The dock is screen navigation, not page content. */
@@ -22,11 +46,27 @@
   }
 }
 
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--dock-gap);
+}
+
+.rule {
+  flex: none;
+  width: 1px;
+  height: calc(var(--dock-item) * 0.6);
+  margin-inline: 4px;
+  background: #333;
+}
+
 .item {
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  flex: none;
+  width: var(--dock-item);
+  height: var(--dock-item);
   border-radius: 31px;
   background: var(--color-dock-item);
   color: #fff;
@@ -37,7 +77,7 @@
 }
 
 .item:hover {
-  background: #333;
+  background: #3d3d3d;
   transform: translateY(-2px);
 }
 
@@ -47,23 +87,58 @@
   color: #000;
 }
 
-@media (max-width: 767px) {
+/* The page name: spoken to screen readers at every width, drawn from 768px up. */
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 349px) {
   .dock {
-    bottom: 12px;
-    gap: 6px;
-    padding: 8px 12px;
+    --dock-item: 36px;
+    --dock-gap: 3px;
+    padding-inline: 8px;
+  }
+}
+
+@media (min-width: 768px) {
+  .dock {
+    --dock-item: 50px;
+    --dock-gap: 10px;
+    bottom: 24px;
+    padding: 10px 16px;
   }
 
-  .item {
-    width: 40px;
-    height: 40px;
+  .page {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    padding-inline: 18px 22px;
+  }
+
+  .label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font: 500 var(--fs-label) / 1 var(--font-ui);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dock,
   .item,
   .item:hover {
     transition: none;
+  }
+
+  .item:hover {
     transform: none;
   }
 }

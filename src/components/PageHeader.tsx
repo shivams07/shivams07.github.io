@@ -6,7 +6,7 @@ export function PageHeader({
   title,
   subtitle,
 }: {
-  variant: 'skills' | 'projects'
+  variant: 'skills' | 'projects' | 'notFound'
   title: string
   subtitle?: string
 }) {
