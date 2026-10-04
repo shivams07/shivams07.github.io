@@ -6,7 +6,7 @@
   "engines": { "node": ">=20.19" },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/write-route-html.mjs && node scripts/check-dist.mjs",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/write-route-html.mjs && node scripts/check-dist.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "lint": "eslint .",
     "covers": "node scripts/capture-covers.mjs"

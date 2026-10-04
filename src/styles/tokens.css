@@ -14,8 +14,9 @@
   --color-neon-2: #9bea3a;
   --color-neon-3: #e8ff8a;
 
-  --font-display: 'DM Sans', system-ui, sans-serif;
-  --font-ui: 'Inter', system-ui, sans-serif;
+  /* The "Fallback" faces are metric-matched Arial (fonts.css), so the web font swap does not shift text. */
+  --font-display: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
+  --font-ui: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   /* Display type: DM Sans 500 for every h1/h2 and the footer wordmark. */

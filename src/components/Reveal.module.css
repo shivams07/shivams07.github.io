@@ -10,7 +10,11 @@
   transition-delay: calc(min(var(--i, 0), 3) * 60ms);
 }
 
-.reveal[data-visible='false'] {
+/*
+ * Hidden only while JavaScript runs (`html.js`, set before first paint by index.html): the
+ * pre-rendered HTML shows every block, and the observer reveals them once the page has hydrated.
+ */
+:global(.js) .reveal[data-visible='false'] {
   opacity: 0;
   transform: translateY(24px);
 }
@@ -65,7 +69,7 @@
     transition: none;
   }
 
-  .reveal[data-visible='false'] {
+  :global(.js) .reveal[data-visible='false'] {
     opacity: 1;
     transform: none;
   }

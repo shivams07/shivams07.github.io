@@ -1,6 +1,11 @@
+import { useSyncExternalStore } from 'react'
 import { profile } from '../content/profile'
 import { UiIcon } from './icons'
 import styles from './Footer.module.css'
+
+const noSubscription = () => () => {}
+const currentYear = () => new Date().getFullYear()
+const buildYear = () => __BUILD_YEAR__
 
 function backToTop() {
   const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -10,6 +15,9 @@ function backToTop() {
 
 export function Footer() {
   const { contact, cv, footerTagline, name } = profile
+  // The pre-rendered page and the hydration pass both use the build year, so they always match;
+  // React then re-renders with the visitor's current year if the build is older.
+  const year = useSyncExternalStore(noSubscription, currentYear, buildYear)
   return (
     <footer className={styles.footer} data-tone="dark">
       <div className="container">
@@ -49,7 +57,7 @@ export function Footer() {
             ))}
           </p>
           <p className={styles.legal}>
-            © {new Date().getFullYear()} {name}
+            © {year} {name}
           </p>
         </div>
       </div>

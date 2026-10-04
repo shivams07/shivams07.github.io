@@ -1,6 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
+// Server build of src/entry-server.tsx (`vite build --ssr`, see the build script in package.json).
+const { render } = await import(new URL('../dist-ssr/entry-server.js', import.meta.url).href)
+
 const ORIGIN = 'https://singhshivam.in'
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url))
@@ -39,11 +42,13 @@ function replaceTag(html, pattern, replacement, label) {
 }
 
 /**
+ * Rewrites the head for `page` and fills `#root` with the page pre-rendered at `page.path`.
+ * `data-prerendered` tells main.tsx which path the markup belongs to, so it only hydrates there.
  * @param {string} source
  * @param {{ path: string, title: string, description: string }} page
- * @returns {string}
+ * @returns {Promise<string>}
  */
-function renderRoute(source, page) {
+async function renderRoute(source, page) {
   const url = ORIGIN + page.path
   const title = escapeAttr(page.title)
   const description = escapeAttr(page.description)
@@ -86,23 +91,31 @@ function renderRoute(source, page) {
     'og:url',
   )
   html = html.replace(/\s*<link rel="canonical"[^>]*>/g, '')
-  return replaceTag(
+  html = replaceTag(
     html,
     /<\/head>/,
     `  <link rel="canonical" href="${escapeAttr(url)}" />\n  </head>`,
     '</head>',
   )
+  // Last, so none of the head patterns above can match inside the page markup.
+  const markup = await render(page.path)
+  return replaceTag(
+    html,
+    /<div id="root"><\/div>/,
+    `<div id="root" data-prerendered="${escapeAttr(page.path)}">${markup}</div>`,
+    '<div id="root">',
+  )
 }
 
-function main() {
+async function main() {
   const source = readFileSync(`${dist}index.html`, 'utf8')
-  const home = renderRoute(source, pages.home)
+  const home = await renderRoute(source, pages.home)
   writeFileSync(`${dist}index.html`, home)
-  writeFileSync(`${dist}skills.html`, renderRoute(source, pages.skills))
-  writeFileSync(`${dist}projects.html`, renderRoute(source, pages.projects))
+  writeFileSync(`${dist}skills.html`, await renderRoute(source, pages.skills))
+  writeFileSync(`${dist}projects.html`, await renderRoute(source, pages.projects))
   // GitHub Pages serves 404.html for unknown paths; it carries its own title and description.
-  writeFileSync(`${dist}404.html`, renderRoute(source, pages.notFound))
-  console.log('Wrote route HTML: index.html, skills.html, projects.html, 404.html')
+  writeFileSync(`${dist}404.html`, await renderRoute(source, pages.notFound))
+  console.log('Pre-rendered route HTML: index.html, skills.html, projects.html, 404.html')
 }
 
-main()
+await main()

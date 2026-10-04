@@ -8,7 +8,7 @@ Live at **https://singhshivam.in**.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # type-check, build, 404.html, privacy/content guard
+npm run build      # type-check, build, pre-render every route (and 404.html), privacy/content guard
 npm run covers     # re-capture project screenshots (uses installed Chrome)
 ```
 
