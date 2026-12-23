@@ -78,6 +78,33 @@ export interface HeadlinePart {
   highlight?: boolean
 }
 
+export type ContributionAccountKey = 'personal' | 'work'
+
+export type ContributionMode = 'both' | ContributionAccountKey
+
+/** `date` is a UTC calendar day, YYYY-MM-DD. There is one count per account in the file. */
+export type ContributionDay = { date: string } & Partial<Record<ContributionAccountKey, number>>
+
+/** The file scripts/fetch-contributions.mjs writes at build time. */
+export interface GithubContributions {
+  version: 1
+  generatedAt: string
+  range: { from: string; to: string }
+  /** Only the accounts GitHub returned. */
+  accounts: { key: ContributionAccountKey; login: string; total: number }[]
+  days: ContributionDay[]
+}
+
+export interface GithubAccountCopy {
+  label: string
+  login: string
+  href: string
+  /** Terminal tab name. */
+  tab: string
+  /** Lead sentence when this is the only account with data. */
+  soloLead: string
+}
+
 export interface Profile {
   name: string
   role: string
@@ -89,6 +116,12 @@ export interface Profile {
     featured: { label: string; href: string }
   }
   about: { lead: string; detail: string }
+  github: {
+    kicker: string
+    lead: string
+    accounts: Record<ContributionAccountKey, GithubAccountCopy>
+    weekdays: { weekendHeadline: string; headline: string; caption: string }
+  }
   works: { heading: string; caption: string }
   skillsPage: { heading: string; subtitle: string }
   projectsPage: { heading: string; subtitle: string }

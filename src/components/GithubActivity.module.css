@@ -1,0 +1,90 @@
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 2.778vw, 48px);
+  padding-top: var(--space-100);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 32px;
+}
+
+.kicker {
+  composes: kicker from './About.module.css';
+}
+
+.heading {
+  font: 500 clamp(44px, 5.278vw, 96px) / var(--lh-display) var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.mark {
+  display: inline-block;
+  padding: 0.02em 0.14em 0.1em;
+  border-radius: 0.12em;
+  background: #000;
+  color: #fff;
+}
+
+.lead {
+  max-width: 620px;
+  margin-top: clamp(14px, 1.25vw, 24px);
+  font: 300 var(--fs-body-l) / 1.45 var(--font-display);
+  color: var(--color-muted);
+}
+
+.toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* The buttons only work with JavaScript; without it the section stays on the Both view. */
+:global(html:not(.js)) .toggle {
+  display: none;
+}
+
+.toggle button {
+  min-height: 44px;
+  padding-inline: 22px;
+}
+
+.toggle [data-account='personal'] {
+  background: var(--color-neon-2);
+}
+
+.toggle [data-account='work'] {
+  background: var(--color-surface-dark);
+  box-shadow: 0 0 0 1px var(--color-outline);
+}
+
+.terminals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.terminals[data-solo='true'] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 1023px) {
+  .terminals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .toggle {
+    gap: 8px;
+  }
+
+  .toggle button {
+    gap: 8px;
+    padding-inline: 16px;
+  }
+}

@@ -18,6 +18,31 @@ export const profile: Profile = {
     detail:
       "Six years across BFSI and SaaS, shipping Java, Spring Boot and Node.js services and React, Vue and Next.js frontends. My focus now is AI that's grounded in real data: semantic search, LLM insights and agent tooling. Estate Ease is where it all comes together.",
   },
+  github: {
+    kicker: 'On GitHub · last 12 months',
+    lead: 'Two accounts, one calendar: side projects in lime, the day job in black, and the days I did both split down the middle.',
+    accounts: {
+      personal: {
+        label: 'Personal',
+        login: 'shivams07',
+        href: 'https://github.com/shivams07',
+        tab: 'side-projects — zsh',
+        soloLead: 'A year of side projects, one square a day.',
+      },
+      work: {
+        label: 'Work',
+        login: 'shivam-singh-CT',
+        href: 'https://github.com/shivam-singh-CT',
+        tab: 'work — zsh',
+        soloLead: 'A year of the day job, one square a day.',
+      },
+    },
+    weekdays: {
+      weekendHeadline: "Work stops at the weekend. Side projects don't.",
+      headline: 'When I commit',
+      caption: 'Contributions by day of the week',
+    },
+  },
   works: {
     heading: 'Selected Work',
     caption: "A few things I've designed and built, from AI products to developer tooling.",

@@ -1,0 +1,202 @@
+.card {
+  --accent: #fff;
+
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-tile-dark);
+  color: #fff;
+  font: 400 15px / 1.6 var(--font-mono);
+}
+
+.card[data-account='personal'] {
+  --accent: var(--color-neon);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: var(--color-surface-dark);
+}
+
+.light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3a3a3a;
+}
+
+.tab {
+  margin-left: 12px;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--color-muted-dark);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 28px 32px 32px;
+}
+
+.command {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-muted-dark);
+}
+
+/* A login or flag moves to the next line whole, not split at its hyphens. */
+.token {
+  white-space: nowrap;
+}
+
+.prompt,
+.total,
+.link {
+  color: var(--accent);
+}
+
+.summary {
+  align-self: stretch;
+  display: grid;
+  gap: 22px;
+}
+
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.total {
+  font: 500 clamp(64px, 6.111vw, 112px) / 0.95 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.unit {
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--color-muted-dark);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 96px;
+}
+
+.bars span {
+  flex: 1 1 0;
+  height: calc(100% * var(--share));
+  min-height: 2px;
+  border-radius: 4px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+.bars [data-top='true'] {
+  opacity: 1;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--color-muted-2);
+}
+
+.log {
+  color: #dcdcdc;
+}
+
+.log div {
+  display: grid;
+  grid-template-columns: 18ch auto;
+}
+
+.log dt::before {
+  content: '> ' / '';
+}
+
+.link {
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .card {
+    font-size: 13px;
+  }
+
+  .bar {
+    gap: 6px;
+    padding: 12px 18px;
+  }
+
+  .light {
+    width: 9px;
+    height: 9px;
+  }
+
+  .tab {
+    margin-left: 8px;
+    font-size: 12px;
+  }
+
+  .body {
+    gap: 14px;
+    padding: 18px 20px 14px;
+  }
+
+  .command {
+    font-size: 13px;
+  }
+
+  .wide,
+  .unit,
+  .axis {
+    display: none;
+  }
+
+  /* The bars sit beside the total. */
+  .summary {
+    grid-template-columns: auto minmax(0, 150px);
+    justify-content: space-between;
+    align-items: end;
+    gap: 12px;
+  }
+
+  .total {
+    font-size: 56px;
+  }
+
+  .bars {
+    gap: 3px;
+    height: 48px;
+  }
+
+  .bars span {
+    border-radius: 2px;
+  }
+
+  .log div {
+    grid-template-columns: 17ch auto;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1ch;
+    min-height: 44px;
+  }
+}
