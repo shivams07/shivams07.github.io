@@ -17,9 +17,17 @@ All copy and data live in `src/content/profile.ts`. Edit that file to update the
 The build fails if the output contains a phone number or a name from the internal-project list
 (`scripts/check-dist.mjs`).
 
+### GitHub contributions
+
+The home page's GitHub section is built from daily contribution counts that `npm run contributions` fetches
+with the token in `GH_CONTRIB_TOKEN` (the deploy uses the built-in `GITHUB_TOKEN` unless a `GH_CONTRIB_TOKEN`
+secret exists). If GitHub fails, it reuses the copy published on the live site; with no data at all the section
+is left out. To work on it without a token, use made-up numbers: `CONTRIB_FIXTURE=full npm run contributions`
+(or `one-account`).
+
 ## Deploy
 
-Every push to `main` runs lint and the build, then publishes `dist/` to GitHub Pages
+Every push to `main`, and a daily run at 06:00 IST, fetches the contribution counts, runs lint and the build, then publishes `dist/` to GitHub Pages
 (`.github/workflows/deploy.yml`).
 
 ## Credits

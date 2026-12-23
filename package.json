@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/write-route-html.mjs && node scripts/check-dist.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "lint": "eslint .",
-    "covers": "node scripts/capture-covers.mjs"
+    "covers": "node scripts/capture-covers.mjs",
+    "contributions": "node scripts/fetch-contributions.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "5.3.0",

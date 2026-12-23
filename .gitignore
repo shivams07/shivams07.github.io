@@ -5,3 +5,5 @@ dist-ssr
 *.local
 test-results
 playwright-report
+src/content/github-contributions.json
+public/github-contributions.json

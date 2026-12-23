@@ -12,6 +12,17 @@
   --color-neon: #cdf45a;
   --color-neon-2: #9bea3a;
   --color-neon-3: #e8ff8a;
+  --color-neon-deep: #5aa51b;
+  --color-neon-pale: #e3f7a0;
+
+  /* GitHub section: panels, empty days, and the greys that count work (light to dark). */
+  --color-cell-empty: #ededea;
+  --color-panel: #fafaf7;
+  --color-panel-line: #ececec;
+  --color-work-1: #b5b5b5;
+  --color-work-2: #7a7a7a;
+  --color-work-3: #3d3d3d;
+  --color-work-4: #000000;
 
   /* The "Fallback" faces are metric-matched Arial (fonts.css), so the web font swap does not shift text. */
   --font-display: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
